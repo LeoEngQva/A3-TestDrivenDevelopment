@@ -53,6 +53,12 @@ Which helped you, which got in your way, and which would you keep in your next p
 <!-- Writing tests: what to test, arrange-act-assert, fixtures, parametrize, coverage and what it does not show. -->
 
 ### What I did
+During Exercise 4, I learned a lot about how to structure unit tests and how to think when designing them. One important concept was the use of a fixture in the test file. By including the *fixture* as a parameter in a test, each test automatically receives a fresh instance of the game, which helps ensure that tests remain independent of one another.
+
+I also learned the value of using a `FakeDie` class in tests. This allowed me to test scenarios where the game depends on a die roll while still having full control over the outcome. By replacing the real die with a fake implementation, I could create predictable test cases and verify that the game behaved correctly under specific conditions
+
+parametrize I learned was a good way to comprimize many tests into one, for example in exercise 4 I first wrote 4 different tests testing a `ValueError`. With parametrize I could test all of the cases in one. At first I thought that it was easier to read and understand four different tests but after using parametrize and really looking into it I think i will try to use it as I belive it is good practice and easier to read.
+
 
 ### An open question
 
