@@ -130,24 +130,18 @@ def test_the_turn_goes_round_to_the_first_player_again(count):
     assert game.player == "Player 1"
 
 
-def test_pig_needs_at_least_two_players():
-    with pytest.raises(ValueError, match="at least 2 players"):
-        PigGame(["Ada"])
-
-
-def test_pig_needs_at_least_two_players_also_with_none():
-    with pytest.raises(ValueError, match="at least 2 players"):
-        PigGame([])
-
-
-def test_the_players_need_different_names():
-    with pytest.raises(ValueError, match="players need different names"):
-        PigGame(["Leo", "Leo"])
-
-
-def test_the_goal_must_be_at_least_1():
-    with pytest.raises(ValueError, match="goal must be"):
-        PigGame(["Ada", "Leo"], goal=0)
+@pytest.mark.parametrize(
+    ("players", "goal", "message"),
+    [
+        (["Leo"], 10, "at least 2 players"),  # need more than 1 player
+        ([], 30, "at least 2 players"),  # check if no players
+        (["Leo", "Leo"], 50, "need different names"),  # check that names are different
+        (["Leo", "Ada"], 0, "goal must be"),  # goal must be atleast 1
+    ],
+)
+def test_a_new_game_that_cannot_be_created(players, goal, message):
+    with pytest.raises(ValueError, match=message):
+        PigGame(players, goal=goal)
 
 
 def test_a_goal_of_1_is_allowed():
