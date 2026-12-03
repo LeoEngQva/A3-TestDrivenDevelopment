@@ -22,6 +22,12 @@ class FakeDie:
 
 
 @pytest.fixture
+def won_game():
+    """A game with 4 rolls making total over 20, representing a won game."""
+    return PigGame(["Leo", "Ada"], goal=20, die=FakeDie(6, 6, 6, 6))
+
+
+@pytest.fixture
 def game():
     """A two-player game with a low goal, so that a few rolls can win it."""
     return PigGame(["Ada", "Bo"], goal=20)
@@ -152,29 +158,23 @@ def test_a_goal_of_1_is_allowed():
     assert game.goal == 1
 
 
-def test_no_roll_after_the_game_is_over(game):
-    # Arrange
-    game.die = FakeDie(6, 6, 6, 6)
-
+def test_no_roll_after_the_game_is_over(won_game):
     # Act
     for _ in range(4):
-        game.roll()
-    game.hold()
+        won_game.roll()
+    won_game.hold()
 
     # Assert
     with pytest.raises(RuntimeError, match="the game is over"):
-        game.roll()
+        won_game.roll()
 
 
-def test_no_hold_after_the_game_is_over(game):
-    # Arrange
-    game.die = FakeDie(6, 6, 6, 6)
-
+def test_no_hold_after_the_game_is_over(won_game):
     # Act
     for _ in range(4):
-        game.roll()
-    game.hold()
+        won_game.roll()
+    won_game.hold()
 
     # Assert
     with pytest.raises(RuntimeError, match="the game is over"):
-        game.hold()
+        won_game.hold()
