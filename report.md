@@ -57,12 +57,17 @@ During Exercise 4, I learned a lot about how to structure unit tests and how to 
 
 I also learned the value of using a `FakeDie` class in tests. This allowed me to test scenarios where the game depends on a die roll while still having full control over the outcome. By replacing the real die with a fake implementation, I could create predictable test cases and verify that the game behaved correctly under specific conditions
 
-parametrize I learned was a good way to comprimize many tests into one, for example in exercise 4 I first wrote 4 different tests testing a `ValueError`. With parametrize I could test all of the cases in one. At first I thought that it was easier to read and understand four different tests but after using parametrize and really looking into it I think i will try to use it as I belive it is good practice and easier to read.
+Parametrize I learned was a good way to comprimize many tests into one, for example in exercise 4 I first wrote 4 different tests testing a `ValueError`. With parametrize I could test all of the cases in one. At first I thought that it was easier to read and understand four different tests but after using parametrize and really looking into it I think i will try to use it as I belive it is good practice and easier
 
+Within the last 3 steps of the exercise i got introduced to TDD with writing a test that failed because of a bug in the code. With the failed test i could easily find where the bug came from and fix it so the test went green instead.
 
 ### An open question
+The coverage did not find the bug because there were no test written for it (place commit for code with no test at goal and commit with test at goal)
+
+What I found out about coverage is that 100% coverage tells me that every line of code and its possible paths has been checked, it does not tell me if I have not tested a specific edge case like the one I got to fix in the end of exercise 4. A low coverage is informative because it tells me which lines in the code that has not yet been tested so it gives me information about what to write the tests for. High coverage I believe is informative in the way that it tells me that all lines of code with its different paths has been taken but it does not tell me if there is a bug beacues of an error in logic in the code.
 
 ### What I think now
+When writing unit tests I think that you need to have an understanding of what it is that needs to be tested, an understanding of the flow in the code and the rules of the code that is to be tested. I also think that making a list of the rules, then from those rules make a list of the cases that should and need to be tested with the help of the coverage report is a great way of keeping track of what has been done and needs to be done. Another thing I believe is important is to understand that eventhough there is 100% coverage of the code it can still contain bugs and therefore you will need to look over the tests and see that all edges of the rules has been gone though and tested.
 
 ## 4 TDD
 
