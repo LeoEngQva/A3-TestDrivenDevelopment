@@ -7,15 +7,14 @@
 # The games that cannot be created
 
 import pytest
-from tests.pig.conftest import FakeDie
 
 from pig.game import PigGame
 
 
 @pytest.fixture
-def won_game():
+def won_game(fake_die):
     """A game with 4 rolls making total over 20, representing a won game."""
-    return PigGame(["Leo", "Ada"], goal=20, die=FakeDie(6, 6, 6, 6))
+    return PigGame(["Leo", "Ada"], goal=20, die=fake_die(6, 6, 6, 6))
 
 
 @pytest.fixture
