@@ -74,6 +74,7 @@ When writing unit tests I think that you need to have an understanding of what i
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
 ### What I did
+During exercise 5 I got to learn the practice of TDD where you write the tests first and expect them to be red/fail, then you write code to make them be green/pass. I also got into the practice of doing commits often but only when tests either had the mark ```xfail``` or when the tests were green/passed. 
 
 ### An open question
 
