@@ -17,8 +17,6 @@
 
 """Tests for pig.computer: a computer player for Pig, built test first."""
 
-# @pytest.mark.xfail(strict=True, reason="...")
-
 import pytest
 
 from pig.computer import HoldAt
@@ -78,9 +76,6 @@ def test_limit_can_be_chosen_and_hold_at_chosen_limit(game):
     assert not strategy.wants_to_roll(game)
 
 
-@pytest.mark.xfail(
-    strict=True, reason="HoldAt does not hold below the limit when holding would win yet"
-)
 def test_holds_below_limit_when_a_hold_can_win_the_game_will_win_the_game(game):
     strategy = HoldAt(20)
 
