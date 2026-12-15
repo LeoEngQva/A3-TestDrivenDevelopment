@@ -88,7 +88,6 @@ def test_hold_at_rolls_or_holds_based_on_limit_and_score(game, turn_total, score
     assert strategy.wants_to_roll(game) == expected
 
 
-@pytest.mark.xfail(strict=True, reason="play_turn does not play yet")
 def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
     game.die = fake_die(6, 6, 6, 4)
 

@@ -12,5 +12,7 @@ class HoldAt:
         )
 
 
-def play_turn(self, game, strategy):
-    raise NotImplementedError
+def play_turn(game, strategy):
+    while strategy.wants_to_roll(game):
+        game.roll()
+    game.hold()
