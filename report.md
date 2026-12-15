@@ -74,7 +74,10 @@ When writing unit tests I think that you need to have an understanding of what i
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
 
 ### What I did
-During exercise 5 I got to learn the practice of TDD where you write the tests first and expect them to be red/fail, then you write code to make them be green/pass. I also got into the practice of doing commits often but only when tests either had the mark ```xfail``` or when the tests were green/passed. 
+During exercise 5 I got to learn the practice of TDD where you write the tests first and expect them to be red/fail, then you write code to make them be green/pass. I also got into the practice of doing commits often but only when tests either had the mark ```xfail``` or when the tests were green/passed without failing.
+
+When writing the test and they got green/passed I like to let AI just double check what I have written, most of the time it just says good job and I move on but in this case it told me that I had a syntax error in an assertion. This made me dig deeper and ask what was wrong because I could not see it, what happend was I had forgotten the parentheses when doing a method call for ```is_over()``` in the assertion. [f584b5c](https://github.com/LeoEngQva/A3-TestDrivenDevelopment/commit/f584b5cbfc0a9ca6bbb9fe7ecab2e10afaf765c3) the test still passed since what it looked for was a ```True``` value, and because a method object is a truthy value the test didnt catch it as an assertion error. So I added the parentheses [df4c716](https://github.com/LeoEngQva/A3-TestDrivenDevelopment/commit/df4c716e078b1471cc4d1f34335aa1133dc894bb) but it made me think, eventhough a test is green, doesn't mean it is correct.
+
 
 ### An open question
 
