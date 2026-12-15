@@ -13,11 +13,11 @@ class HoldAt:
 
 
 def play_turn(game, strategy):
-    dice = []
+    dice_rolls = []
     current_player = game.player
     while strategy.wants_to_roll(game):
-        dice.append(game.roll())
+        dice_rolls.append(game.roll())
         if current_player != game.player:
-            return dice
+            return dice_rolls
     game.hold()
-    return dice
+    return dice_rolls
