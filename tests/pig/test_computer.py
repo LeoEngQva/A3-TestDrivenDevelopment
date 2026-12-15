@@ -42,16 +42,6 @@ def test_hold_at_20_holds_when_turn_total_is_20(game):
     assert not strategy.wants_to_roll(game)
 
 
-def test_hold_at_20_rolls_when_turn_total_is_19_and_holds_when_turn_total_is_25(game):
-    strategy = HoldAt(20)
-
-    game.turn_total = 19
-    assert strategy.wants_to_roll(game)
-
-    game.turn_total = 25
-    assert not strategy.wants_to_roll(game)
-
-
 def test_limit_is_20_by_default(game):
     strategy = HoldAt()
 
@@ -64,19 +54,7 @@ def test_limit_is_20_by_default(game):
     assert not strategy.wants_to_roll(game)
 
 
-def test_limit_can_be_chosen_and_hold_at_chosen_limit(game):
-    strategy = HoldAt(10)
-
-    game.turn_total = 9
-
-    assert strategy.wants_to_roll(game)
-
-    game.turn_total = 10
-
-    assert not strategy.wants_to_roll(game)
-
-
-def test_holds_below_limit_when_a_hold_can_win_the_game_will_win_the_game(game):
+def test_holds_below_limit_when_holding_would_win(game):
     strategy = HoldAt(20)
 
     game.scores[game.player] = 95
@@ -85,10 +63,26 @@ def test_holds_below_limit_when_a_hold_can_win_the_game_will_win_the_game(game):
     assert not strategy.wants_to_roll(game)
 
 
-def test_rolls_when_holding_is_one_point_short_of_winning(game):
-    strategy = HoldAt(20)
+@pytest.mark.parametrize(
+    ("turn_total", "scores", "limit", "expected"),
+    [
+        (19, 0, 20, True),
+        (25, 0, 20, False),
+        (9, 0, 10, True),
+        (10, 0, 10, False),
+        (4, 95, 20, True),
+    ],
+    ids=(
+        "rolls_below_limit_20",
+        "holds_above_limit_20",
+        "rolls_below_limit_10",
+        "holds_at_limit_10",
+        "rolls_one_point_short_of_winning",
+    ),
+)
+def test_hold_at_rolls_or_holds_based_on_limit_and_score(game, turn_total, scores, limit, expected):
+    strategy = HoldAt(limit)
+    game.turn_total = turn_total
+    game.scores[game.player] = scores
 
-    game.scores[game.player] = 95
-    game.turn_total = 4
-
-    assert strategy.wants_to_roll(game)
+    assert strategy.wants_to_roll(game) == expected
