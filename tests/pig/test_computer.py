@@ -104,3 +104,12 @@ def test_play_turn_stops_when_rolling_a_1(game, fake_die):
 
     assert game.scores["Ada"] == 0
     assert game.player == "Bo"
+
+
+@pytest.mark.xfail(strict=True, reason="play_turn does not return dice values yet")
+def test_play_turn_return_dice_values(game, fake_die):
+    game.die = fake_die(6, 6, 6, 4)
+
+    values = play_turn(game, HoldAt())
+
+    assert values == [6, 6, 6, 4]
