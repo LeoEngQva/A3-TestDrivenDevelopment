@@ -120,5 +120,5 @@ def test_play_turn_can_win_game(game, fake_die):
 
     play_turn(game, HoldAt())
 
-    assert game.is_over
+    assert game.is_over()
     assert game.winner == "Ada"
