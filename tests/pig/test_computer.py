@@ -12,7 +12,7 @@
 #   9. [x] stops on a 1: dice 5, 1 give a score of 0, and it is Bo's turn
 #  10. [x] returns the values it rolled: dice 6, 6, 6, 4 return [6, 6, 6, 4]
 #  11. [x] can win the game: score 95, a 6, and Ada has won
-#  12. [] two computer players play a whole game to the end
+#  12. [x] two computer players play a whole game to the end
 
 
 """Tests for pig.computer: a computer player for Pig, built test first."""
