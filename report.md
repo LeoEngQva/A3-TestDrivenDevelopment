@@ -22,31 +22,33 @@ doc/writing-the-report.md explains what each part should contain, and how it is 
 ## 1 What I think clean code is, version 1
 My initial thoughts about clean code are the obvoius answer, that clean code is easier to maintain. But thinking further i also think that clean code makes code easier to read and understand aswell as eliminating the usage of duplicates.
 
-<!--
-Replace this comment with one to three paragraphs: what makes code easy or hard to read, test and change, in your
-own words, from the code you have met so far.
-
-Written at the end of exercise 03, before the course has said much about clean code, and committed then. Do not
-change the text afterwards: chapter 11 compares with it, and the commit shows when it was written.
--->
 
 ## 2 The project and its tools
-* uv - New to me but interesting and i look forward to learn more about this packet- and project handler
-* poe - New to me but i like the way it makes things easier for tests
-* ruff - New to me but they way it can help format and check the code quality is interesting
-* Markdown - I have worked with markdown a little bit in a previous course but I do like the concept and is eager to become better writing in markdown
-
-
 <!--
 How a Python project is set up in the course, and the tools that keep it in order: uv, poe, ruff, pytest, coverage.
 Which helped you, which got in your way, and which would you keep in your next project?
 -->
 
 ### What I did
+So far in this project (having completed 6 exercises at the time of writing), I've gotten to familiarize myself with the tools provided by Mikael. Before this project, most of these tools were new to me, but they have made working with the exercises easier and faster.
+
+uv - Using uv has really been a treat since it's super fast and combines package management and virtual environments into one tool. I like how easy it has made managing dependencies without having to set everything up manually myself.
+
+poe - Having poe also speeds things up since, with the way this project is set up, the command uv run poe check runs three different checks at once instead of me having to remember three different commands every time.
+
+ruff - I really like Ruff in this project because it helps enforce a maximum line length of 100 characters, making the code easier to read. I also like how it helps with formatting, such as managing whitespace and ensuring there is enough space between different parts of the code.
+
+pytest - I really like pytest because it makes writing and running tests easier. I especially like how it helps me check that my code works as expected without having to test everything manually. I also like how pytest allows me to use ```@pytest.mark.parametrize``` to test multiple inputs with a single test function.
+
+coverage - I like how coverage shows which parts of my code have been tested and which parts I've missed. It helps me see where I might need to add more tests. One thing to consider with coverage is that even though having 100% coverage sounds great, it does not mean the code is bug-free. It only means that all lines have been executed by tests, not necessarily that everything works correctly.
+
+markdown - I have used Markdown in a previous project and was already familiar with it, though I had never written a report in Markdown before. So far, I prefer writing in Markdown over writing in something like a Word document.
 
 ### An open question
+I would say that all of the tools help me in one way or another, but before they helped me, they did get in my way a little. This was mostly because I was unfamiliar with the tools and did not know how to use and apply them in my workflow.
 
 ### What I think now
+I would probably keep all of these tools in future projects, as they really made my life easier when working with the exercises and the group project.
 
 ## 3 Unit tests
 
