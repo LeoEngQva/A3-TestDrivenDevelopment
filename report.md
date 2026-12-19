@@ -100,10 +100,20 @@ characterisation tests, seams, test doubles and monkeypatch.
 -->
 
 ### What I did
+Exercise 6 got me into testing code that is not written for tests, code that mixes randomness with input and output as well as keeping state in globals. I began with making pytest fixtures such as monkeypatch and capsys so that I could write characterisation tests to see what the game does as it is right now, bugs and all. A characterisation test is written to fail at first, I let pytest tell me what it does, so when the test is run I get an output that is used to make the test pass. One issue with these characterisation tests is that they are brittle, meaning if I change one letter in an output many of the tests will fail again.
+
+I then started moving decisions out of the loops inside the functions into their own functions that returns a ```True``` or ```False``` value based on the arguments passed to them. This made it so I could write unit tests so I could test functions on their own because all the function does is get a value in and return a value out. [9d33f4e](https://github.com/LeoEngQva/A3-TestDrivenDevelopment/commit/9d33f4e7e5105bf8031f695cf199787205b5f3f5)
+
+After that I started changing the functions so that they no longer depended directly on things like ```random.randint```, ```input``` and ```print```. Instead I passed these into the functions as parameters with their original functions as default values. This meant that the game would still work normally, but when testing I could replace them with stand-ins. I also removed the global scores dictionary and instead passed the current score into each turn function and returned the updated score. This made the functions more independent and easier to test. 
+
+Finally I wrote unit tests using stand-ins for the dice and input. By using a list with append I could also collect the output from the game without using capsys. This made the tests more focused because I could control exactly what happened during each turn. I also tested an entire game where either the human or computer wins. The biggest thing I learned from this exercise was how making small changes to the structure of the code can make it much easier to test without changing how the program behaves.
+[6f290aa](https://github.com/LeoEngQva/A3-TestDrivenDevelopment/commit/6f290aa1e27a3904b1a59b51d48e288072d142e9) and [c68652e](https://github.com/LeoEngQva/A3-TestDrivenDevelopment/commit/c68652e8f1f16a48ab76b77e14f3fa9db523affb)
 
 ### An open question
+The code was hard to test because all the logic was mixed, the code originally interacted with the outside world through keyboard inputs, printed output, and randomness. I think the hardest part to get around was the global variable ```scores```, which was a dictionary that both human and computer turns relied on. The dictionary made it harder to test the functions on their own because they depended on a shared state. The third seam solved this by passing the current score state into each function and then returning the updated score. This made testability for each turn easier, since they could be tested separately without worrying about the global scores dictionary.
 
 ### What I think now
+I think that this exercise, so far, has been the toughest one. To make the code testable, there were many steps to take before it was truly ready for unit testing. But with this exercise, I gained a better understanding of where to start and how to approach making code testable by taking small steps and using seams.
 
 ## 6 Clean code
 
