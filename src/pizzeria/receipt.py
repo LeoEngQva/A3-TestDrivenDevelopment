@@ -46,11 +46,9 @@ def receipt(order, student, delivery):
     receipt_lines.append("-" * RECEIPT_WIDTH)
     receipt_lines.append(line("Subtotal", subtotal))
 
-    # 10 % off for students
-    student_discount = 0
+    student_discount = student_discount_amount(subtotal, student)
 
-    if student and subtotal > 0:
-        student_discount = subtotal * STUDENT_DISCOUNT_RATE
+    if student_discount > 0:
         receipt_lines.append(line("Student discount", -student_discount))
 
     discounted_total = subtotal - student_discount
@@ -71,6 +69,12 @@ def receipt(order, student, delivery):
 
 def included_vat(total):
     return total - total / (1 + VAT_RATE)
+
+
+def student_discount_amount(subtotal, student):
+    if student and subtotal > 0:
+        return subtotal * STUDENT_DISCOUNT_RATE
+    return 0
 
 
 def pizza_receipt_lines(pizza, size, extras, price):
