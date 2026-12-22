@@ -122,10 +122,19 @@ I think that this exercise, so far, has been the toughest one. To make the code 
 <!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
 
 ### What I did
+I started by going through the code top to bottom, looking for smells in the code such as, hard to understand variable names, magic numbers, comments that does not tell the truth, long if-elif chanins and functions that does more than they should.
+
+After finding some smells I wrote them down in notepad that I had open beside me while working. I then moved on to the easiest part of the refactoring, renaming one-letter variables and changing the name of a function to make it clearer what it actually is or does. The changes can be seen in these following commits -> [06c7973] [87f09b7] [fd012aa] [0ce6bb5]
+
+After renaming I moved on to splitting a variable that was used through all of the method [4a2c03a] I ended up splitting it into three different variables instead of the one. I also unpacked the tuples from order and gave every line a variable name to make it easier to follow. [bea711b]
+
+I then removed the magic numbers and gave them constants at the top of the file, this will make it easier to change E.G the constant ```DELIVERY_FEE``` as it only needs to be changed in one place instead of looking through the code and find where it needs to be changed [f8fd5b7] it also makes the code easier to understand as it says what it is. The rest of the refactorings were extractions to make readability easier and let functions only handle one thing.
 
 ### An open question
+I believe that the refactoring that made the biggest differance was the renaming of the one-letter variables because before renaming it made no sense what they were or what they held, the refactoring that made the least differance were probably some of the extractions for example [f550a6b] where i extracted the VAT calculation into a one-line method that ```receipt()``` then calls this could probobaly been left as it was since it did not really make any differance for readability or testability.
 
 ### What I think now
+I think this was a fun exercise because it really showed the importance of correctly nameing variables and functions. At first I felt like nothing made any sense but after some reading and following variables and renaming them it made a lot more sense what the variables does and what it is.
 
 ## 7 Metrics
 
