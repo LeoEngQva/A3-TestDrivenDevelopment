@@ -39,10 +39,7 @@ def receipt(order, student, delivery):
         price = pizza_price(pizza, size)
         extra_cost = extras_price(size, extras)
 
-        receipt_lines.append(line(size.capitalize() + " " + pizza, price + extra_cost))
-
-        if len(extras) > 0:
-            receipt_lines.append("  + " + ", ".join(extras))
+        receipt_lines.extend(pizza_receipt_lines(pizza, size, extras, price + extra_cost))
 
         subtotal = subtotal + price + extra_cost
 
@@ -74,6 +71,16 @@ def receipt(order, student, delivery):
 
 def included_vat(total):
     return total - total / (1 + VAT_RATE)
+
+
+def pizza_receipt_lines(pizza, size, extras, price):
+    """Return the receipt lines for one pizza."""
+    lines = [line(size.capitalize() + " " + pizza, price)]
+
+    if extras:
+        lines.append("  + " + ", ".join(extras))
+
+    return lines
 
 
 def delivery_fee(total):
