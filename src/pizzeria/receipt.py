@@ -15,6 +15,20 @@ STANDARD_EXTRAS_PRICE = 10
 RECEIPT_WIDTH = 36
 
 
+MENU = {
+    "margherita": 85,
+    "vesuvio": 95,
+    "funghi": 95,
+    "capricciosa": 105,
+    "quattro stagioni": 115,
+}
+
+SIZE_MULTIPLIERS = {
+    "small": 0.8,
+    "family": 2,
+}
+
+
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     receipt_lines = []
@@ -72,22 +86,13 @@ def receipt(order, student, delivery):
 
 def pizza_price(pizza, size):
     """Return the price of a pizza."""
-    if pizza == "margherita":
-        price = 85
-    elif pizza == "vesuvio" or pizza == "funghi":
-        price = 95
-    elif pizza == "capricciosa":
-        price = 105
-    elif pizza == "quattro stagioni":
-        price = 115
-    else:
+    if pizza not in MENU:
         raise ValueError("No such pizza: " + pizza)
-    if size == "small":
-        price = price * 0.8
-    elif size == "family":
-        price = price * 2
 
-    return price
+    price = MENU[pizza]
+    multiplier = SIZE_MULTIPLIERS.get(size, 1)
+
+    return price * multiplier
 
 
 def line(text: str, amount: float):
