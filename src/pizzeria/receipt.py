@@ -34,9 +34,7 @@ def receipt(order, student, delivery):
         if size == "family":
             extra_cost = extra_cost * 2
 
-        receipt_lines.append(
-            (size.capitalize() + " " + pizza).ljust(28) + f"{price + extra_cost:8.2f}"
-        )
+        receipt_lines.append(line(size.capitalize() + " " + pizza, price + extra_cost))
 
         if len(extras) > 0:
             receipt_lines.append("  + " + ", ".join(extras))
@@ -44,14 +42,14 @@ def receipt(order, student, delivery):
         subtotal = subtotal + price + extra_cost
 
     receipt_lines.append("-" * RECEIPT_WIDTH)
-    receipt_lines.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
+    receipt_lines.append(line("Subtotal", subtotal))
 
     # 10 % off for students
     student_discount = 0
 
     if student and subtotal > 0:
         student_discount = subtotal * STUDENT_DISCOUNT_RATE
-        receipt_lines.append("Student discount".ljust(28) + f"{-student_discount:8.2f}")
+        receipt_lines.append(line("Student discount", -student_discount))
 
     discounted_total = subtotal - student_discount
 
@@ -59,16 +57,16 @@ def receipt(order, student, delivery):
 
     if delivery:
         if discounted_total >= FREE_DELIVERY_FROM:
-            receipt_lines.append("Delivery".ljust(28) + f"{0:8.2f}")
+            receipt_lines.append(line("Delivery", 0))
         else:
             delivery_fee = DELIVERY_FEE
-            receipt_lines.append("Delivery".ljust(28) + f"{delivery_fee:8.2f}")
+            receipt_lines.append(line("Delivery", delivery_fee))
 
     total = discounted_total + delivery_fee
 
     receipt_lines.append("=" * RECEIPT_WIDTH)
-    receipt_lines.append("Total".ljust(28) + f"{total:8.2f}")
-    receipt_lines.append("of which VAT".ljust(28) + f"{total - total / (1 + VAT_RATE):8.2f}")
+    receipt_lines.append(line("Total", total))
+    receipt_lines.append(line("of which VAT", total - total / (1 + VAT_RATE)))
     return "\n".join(receipt_lines)
 
 
@@ -90,3 +88,8 @@ def pizza_price(pizza, size):
         price = price * 2
 
     return price
+
+
+def line(text: str, amount: float):
+    """Return a line of the receipt: the text, then the amount, right-aligned"""
+    return text.ljust(28) + f"{amount:8.2f}"
