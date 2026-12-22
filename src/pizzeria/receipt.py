@@ -6,42 +6,43 @@ It works, and it has tests. It was also written in a hurry, the night before the
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
-    receipt = []
+    receipt_lines = []
     subtotal = 0
     # order is a list of (pizza, size, extras)
-    for pizza in order:
-        price = pizza_price(pizza[0], pizza[1])
+    for order_item in order:
+        price = pizza_price(order_item[0], order_item[1])
         extra_cost = 0
-        for extra in pizza[2]:
+        for extra in order_item[2]:
             if extra == "prosciutto" or extra == "bufala":
                 extra_cost += 25
             else:
                 extra_cost += 10
-        if pizza[1] == "family":
+        if order_item[1] == "family":
             extra_cost = extra_cost * 2
-        receipt.append(
-            (pizza[1].capitalize() + " " + pizza[0]).ljust(28) + f"{price + extra_cost:8.2f}"
+        receipt_lines.append(
+            (order_item[1].capitalize() + " " + order_item[0]).ljust(28)
+            + f"{price + extra_cost:8.2f}"
         )
-        if len(pizza[2]) > 0:
-            receipt.append("  + " + ", ".join(pizza[2]))
+        if len(order_item[2]) > 0:
+            receipt_lines.append("  + " + ", ".join(order_item[2]))
         subtotal = subtotal + price + extra_cost
-    receipt.append("-" * 36)
-    receipt.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
+    receipt_lines.append("-" * 36)
+    receipt_lines.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
     # 10 % off for students and seniors
     if student and subtotal > 0:
-        d = subtotal * 0.1
-        receipt.append("Student discount".ljust(28) + f"{-d:8.2f}")
-        subtotal = subtotal - d
+        student_discount = subtotal * 0.1
+        receipt_lines.append("Student discount".ljust(28) + f"{-student_discount:8.2f}")
+        subtotal = subtotal - student_discount
     if delivery:
         if subtotal >= 300:
-            receipt.append("Delivery".ljust(28) + f"{0:8.2f}")
+            receipt_lines.append("Delivery".ljust(28) + f"{0:8.2f}")
         else:
-            receipt.append("Delivery".ljust(28) + f"{49:8.2f}")
+            receipt_lines.append("Delivery".ljust(28) + f"{49:8.2f}")
             subtotal = subtotal + 49
-    receipt.append("=" * 36)
-    receipt.append("Total".ljust(28) + f"{subtotal:8.2f}")
-    receipt.append("of which VAT".ljust(28) + f"{subtotal - subtotal / 1.12:8.2f}")
-    return "\n".join(receipt)
+    receipt_lines.append("=" * 36)
+    receipt_lines.append("Total".ljust(28) + f"{subtotal:8.2f}")
+    receipt_lines.append("of which VAT".ljust(28) + f"{subtotal - subtotal / 1.12:8.2f}")
+    return "\n".join(receipt_lines)
 
 
 def pizza_price(pizza, size):
