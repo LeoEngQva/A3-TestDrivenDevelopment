@@ -205,7 +205,7 @@ def test_an_answer_between_5_and_10_seconds_gives_time_bounus(play):
 
 
 def test_empty_name_gives_predetermined_name(play, tmp_path):
-    out = play(
+    play(
         "",
         "python",
         "B",
