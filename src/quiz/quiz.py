@@ -125,13 +125,6 @@ def play():
     print("=" * 40)
 
 
-def old_bonus(t):
-    # the bonus before we had levels
-    if t < 3:
-        return 10
-    return 0
-
-
 def main():
     while True:
         play()
