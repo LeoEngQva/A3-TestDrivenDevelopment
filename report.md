@@ -141,10 +141,17 @@ I think this was a fun exercise because it really showed the importance of corre
 <!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
 
 ### What I did
+For this exercise I got to familiarize myself with the metric tools, I looked at the metrics from before refactoring compared to after refeactoring. I also built a table to make the comparison easier to look at. After making the table I got to dive into what the numbers say and what the numbers do not say.
 
 ### An open question
+What surprised me the most was that the maintainability index decreased from 58.05 to 50.30 after refactoring, even though I expected it to improve. I now understand that a lower maintainability index does not necessarily mean the code is less readable, especially when refactoring increases the number of lines.
+
+Renaming variables in 07 made the code much easier to understand, but it did not change any of the metrics
+
+I would not necessarily trust a colleague blindly just because the metrics look good, since relying only on numbers can be misleading. For example, the maintainability index can increase simply by adding comments to the code, even if those comments do not provide any useful information. I would ask what changes they made and whether those changes actually improved the readability and maintainability of the code.
 
 ### What I think now
+I think that metrics are useful before refactoring because they can show where to start. A function with high cyclomatic complexity is a good place to start looking for possibilities to refactor. I also believe that comparing metrics before and after refactoring is useful, but the numbers should be considered alongside my own understanding of what has been changed and my judgement of the code's readability and maintainability.
 
 ## 8 Teamwork in Assignment 2
 
